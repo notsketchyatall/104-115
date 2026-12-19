@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>司律一試｜票據法 104–115 年歷屆試題互動刷題系統</title>
+  <title>司律一試｜票據法・公司法 互動刷題系統</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -32,10 +32,10 @@
     <div class="max-w-6xl mx-auto px-3 sm:px-6">
       <div class="flex items-center justify-between h-16 gap-2">
         <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="switchView('dashboard')">
-          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">票</div>
+          <div id="headerIcon" class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">票</div>
           <div class="truncate">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">司律一試｜票據法互動刷題</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">104–115 年綜合法學（二）第 26–35 題・共 120 題</p>
+            <h1 id="headerTitle" class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">司律一試｜票據法互動刷題</h1>
+            <p id="headerSub" class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">104–115 年綜合法學（二）第 26–35 題・共 120 題</p>
           </div>
         </div>
 
@@ -69,12 +69,20 @@
         </div>
       </div>
 
-      <nav class="flex items-center gap-1 overflow-x-auto pb-2 pt-0.5">
-        <button data-tab="dashboard" onclick="switchView('dashboard')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">戰情總覽</button>
-        <button data-tab="quiz" onclick="switchView('quiz')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">互動刷題</button>
-        <button data-tab="exam" onclick="switchView('exam')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">全真模擬考</button>
-        <button data-tab="browse" onclick="switchView('browse')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">全題庫檢索</button>
-      </nav>
+      <!-- 科目切換 + 功能分頁 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 pt-0.5">
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80">
+          <button data-subject="bill" onclick="switchSubject('bill')" class="subject-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition">票據法</button>
+          <button data-subject="company" onclick="switchSubject('company')" class="subject-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition">公司法</button>
+        </div>
+
+        <nav class="flex items-center gap-1 overflow-x-auto">
+          <button data-tab="dashboard" onclick="switchView('dashboard')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">戰情總覽</button>
+          <button data-tab="quiz" onclick="switchView('quiz')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">互動刷題</button>
+          <button data-tab="exam" onclick="switchView('exam')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">全真模擬考</button>
+          <button data-tab="browse" onclick="switchView('browse')" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">全題庫檢索</button>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -124,11 +132,11 @@
         </div>
       </div>
 
-      <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div id="heroBanner" class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-semibold mb-2">考前衝刺模式</span>
           <h2 class="text-lg sm:text-xl font-bold">準備好開始刷題了嗎？</h2>
-          <p class="text-xs sm:text-sm text-indigo-100 mt-1">即時核對考選部標準答案、核心法條解析，並自動記憶作答進度與題號位置。</p>
+          <p id="bannerSubText" class="text-xs sm:text-sm text-indigo-100 mt-1">即時核對考選部標準答案、核心法條解析，並自動記憶作答進度與題號位置。</p>
         </div>
         <div class="flex flex-wrap gap-2.5 w-full md:w-auto">
           <button onclick="startQuickQuiz('UNANSWERED')" class="flex-1 md:flex-none px-4 py-2.5 rounded-xl bg-white text-indigo-700 font-semibold text-xs sm:text-sm hover:bg-indigo-50 shadow-sm transition">刷未作答題目</button>
@@ -139,21 +147,21 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">十大考點模組比重與掌握度（104–115 年）</h3>
+            <h3 id="topicSectionTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">十大考點模組比重與掌握度（104–115 年）</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊任一考點卡片，即可針對該模組進行專項練習</p>
           </div>
           <div class="flex items-center gap-3 self-start sm:self-auto">
             <button onclick="openBackupModal()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline transition">備份／還原紀錄</button>
             <span class="text-slate-300 dark:text-slate-700">|</span>
-            <button onclick="openResetModal()" class="text-xs text-slate-400 hover:text-rose-500 transition">重置紀錄</button>
+            <button onclick="openResetModal()" class="text-xs text-slate-400 hover:text-rose-500 transition">重置本科紀錄</button>
           </div>
         </div>
         <div id="topicStatsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </div>
 
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">歷屆年度試題專區（115 年 ～ 104 年）</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">每年度收錄綜合法學（二）票據法第 26～35 題（共 10 題）</p>
+        <h3 id="groupSectionTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">歷屆年度試題專區（115 年 ～ 104 年）</h3>
+        <p id="groupSectionSub" class="text-xs text-slate-500 dark:text-slate-400 mb-4">每年度收錄綜合法學（二）票據法第 26～35 題（共 10 題）</p>
         <div id="yearCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
       </div>
     </section>
@@ -163,7 +171,7 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div>
-            <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">年度篩選</label>
+            <label id="quizGroupLabel" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">年度篩選</label>
             <select id="quizYearFilter" onchange="applyQuizFilters()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="ALL">全部年度 (104–115)</option>
             </select>
@@ -171,7 +179,7 @@
           <div>
             <label class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">考點模組</label>
             <select id="quizTopicFilter" onchange="applyQuizFilters()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="ALL">全部 10 大考點</option>
+              <option value="ALL">全部考點</option>
             </select>
           </div>
           <div>
@@ -225,29 +233,14 @@
         <div class="space-y-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">出題範圍</label>
-            <select id="examSourceSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="RANDOM_10">綜合歷屆隨機抽 10 題（標準一試題量）</option>
-              <option value="RANDOM_20">綜合歷屆隨機抽 20 題（加量特訓）</option>
-              <option value="WRONG_ALL">錯題本全部重測</option>
-              <option value="115">115 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="114">114 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="113">113 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="112">112 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="111">111 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="110">110 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="109">109 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="108">108 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="107">107 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="106">106 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="105">105 年司法官／律師第一試（第 26–35 題）</option>
-              <option value="104">104 年司法官／律師第一試（第 26–35 題）</option>
-            </select>
+            <select id="examSourceSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">計時設定</label>
             <select id="examTimerSelect" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
               <option value="900">15 分鐘（標準一試每題 1.5 分鐘配速）</option>
               <option value="1200">20 分鐘（寬裕練習）</option>
+              <option value="1800">30 分鐘（完整考卷）</option>
               <option value="0">不限時間（正計時記錄耗時）</option>
             </select>
           </div>
@@ -284,17 +277,17 @@
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
           <div class="sm:col-span-6">
-            <input id="browseSearchInput" type="text" oninput="renderBrowseList()" placeholder="🔍 搜尋關鍵字（例如：平行線、塗銷、本票裁定、期後背書、§11...）"
+            <input id="browseSearchInput" type="text" oninput="renderBrowseList()" placeholder="🔍 搜尋關鍵字..."
               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div class="sm:col-span-3">
             <select id="browseYearSelect" onchange="renderBrowseList()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="ALL">全部年度 (104–115)</option>
+              <option value="ALL">全部</option>
             </select>
           </div>
           <div class="sm:col-span-3">
             <select id="browseTopicSelect" onchange="renderBrowseList()" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value="ALL">全部 10 大考點</option>
+              <option value="ALL">全部考點</option>
             </select>
           </div>
         </div>
@@ -318,7 +311,7 @@
         <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600 text-lg leading-none px-1">✕</button>
       </div>
       <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-2.5">
-        <div class="text-xs font-bold text-slate-700 dark:text-slate-200">1. 匯出目前進度（備份）</div>
+        <div class="text-xs font-bold text-slate-700 dark:text-slate-200">1. 匯出目前進度（含所有科目）</div>
         <div class="flex gap-2">
           <button onclick="copyBackupCode()" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">複製備份碼</button>
           <button onclick="downloadBackupFile()" class="flex-1 py-2 px-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">下載 JSON 檔</button>
@@ -344,8 +337,8 @@
   <!-- 重置確認對話框 -->
   <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl animate-fade-up">
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white">確定要重置所有刷題紀錄嗎？</h3>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">此操作將會清除您所有的作答紀錄、答對率統計、錯題本、收藏夾與未完成模考，且無法復原。</p>
+      <h3 id="resetModalTitle" class="text-lg font-bold text-slate-900 dark:text-white">確定要重置本科刷題紀錄嗎？</h3>
+      <p id="resetModalDesc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">此操作僅會清除目前科目的作答紀錄、錯題本、收藏夾與未完成模考，不會影響其他科目，且無法復原。</p>
       <div class="mt-5 flex items-center justify-end gap-2.5">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">取消</button>
         <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition">確認清除</button>
@@ -357,28 +350,87 @@
     <div id="toastText" class="px-4 py-2 rounded-full bg-slate-900/90 dark:bg-slate-100/95 text-white dark:text-slate-900 text-xs font-semibold shadow-lg">提示訊息</div>
   </div>
 
-  <!-- 載入拆分的兩個題庫檔 -->
+  <!-- 載入題庫檔：票據法 (q1, q2) 與 公司法 (q_company) -->
   <script src="q1.js"></script>
   <script src="q2.js"></script>
+  <script src="q_company.js"></script>
 
   <script>
-    const TOPIC_META = [
-      { name: "背書制度", weight: "16.7%", articles: "§30–41", desc: "連續、塗銷、附條件／一部、禁止轉讓、委任取款、期後、支票作保" },
-      { name: "支票專章", weight: "15.0%", articles: "§128–144", desc: "提示期限、撤銷委託、一部支付、遠期、平行線、保付" },
-      { name: "要式性與空白授權", weight: "11.7%", articles: "§7、§11、§24、§120、§125", desc: "要式性、記載事項、改寫與空白授權" },
-      { name: "本票專章", weight: "10.0%", articles: "§120–124", desc: "本票裁定、見票提示、擔當付款人與準用" },
-      { name: "承兌付款與追索", weight: "10.0%", articles: "§43、§69、§72、§85–95", desc: "承兌、付款提示、延期付款、拒絕證書與追索權" },
-      { name: "偽造變造與獨立性", weight: "9.2%", articles: "§8、§15、§16", desc: "偽造、變造與票據行為獨立性" },
-      { name: "匯票保證與參加", weight: "9.2%", articles: "§53、§58–64、§77–81", desc: "匯票保證與參加制度" },
-      { name: "票據性質與抗辯", weight: "8.3%", articles: "§5、§13、§14", desc: "票據性質、文義性、善意取得與抗辯切斷" },
-      { name: "時效與利益償還", weight: "5.8%", articles: "§22", desc: "消滅時效與利益償還請求權" },
-      { name: "代理與喪失救濟", weight: "4.2%", articles: "§9、§18、§19", desc: "代理／代表與票據喪失救濟" },
-    ];
-
-    const QUESTIONS_DATA = [
-      ...(window.Q_PART1 || []),
-      ...(window.Q_PART2 || []),
-    ];
+    const SUBJECTS = {
+      bill: {
+        id: "bill",
+        shortName: "票據法",
+        icon: "票",
+        iconBg: "bg-indigo-600",
+        bannerGradient: "from-indigo-600 to-violet-600",
+        pageTitle: "司律一試｜票據法 104–115 年歷屆試題互動刷題系統",
+        headerTitle: "司律一試｜票據法互動刷題",
+        headerSub: "104–115 年綜合法學（二）第 26–35 題・共 120 題",
+        bannerSub: "即時核對考選部標準答案、核心法條解析，並自動記憶作答進度與題號位置。",
+        topicSectionTitle: "十大考點模組比重與掌握度（104–115 年）",
+        groupSectionTitle: "歷屆年度試題專區（115 年 ～ 104 年）",
+        groupSectionSub: "每年度收錄綜合法學（二）票據法第 26～35 題（共 10 題）",
+        groupFilterLabel: "年度篩選",
+        groupAllLabel: "全部年度 (104–115)",
+        topicAllLabel: "全部 10 大考點",
+        searchPlaceholder: "🔍 搜尋關鍵字（例如：平行線、塗銷、本票裁定、期後背書、§11...）",
+        answerSourceLabel: "考選部標準答案與核心法條",
+        browseSummaryLabel: "點擊展開官方答案與法條解析",
+        groups: [115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104].map((y) => ({
+          value: String(y),
+          label: `${y} 年`,
+          badge: y === 115 ? "最新" : "",
+          quizOptionLabel: `${y} 年 (10 題)`,
+          examLabel: `${y} 年司法官／律師第一試（第 26–35 題）`,
+        })),
+        topics: [
+          { name: "背書制度", weight: "16.7%", articles: "§30–41", desc: "連續、塗銷、附條件／一部、禁止轉讓、委任取款、期後、支票作保" },
+          { name: "支票專章", weight: "15.0%", articles: "§128–144", desc: "提示期限、撤銷委託、一部支付、遠期、平行線、保付" },
+          { name: "要式性與空白授權", weight: "11.7%", articles: "§7、§11、§24、§120、§125", desc: "要式性、記載事項、改寫與空白授權" },
+          { name: "本票專章", weight: "10.0%", articles: "§120–124", desc: "本票裁定、見票提示、擔當付款人與準用" },
+          { name: "承兌付款與追索", weight: "10.0%", articles: "§43、§69、§72、§85–95", desc: "承兌、付款提示、延期付款、拒絕證書與追索權" },
+          { name: "偽造變造與獨立性", weight: "9.2%", articles: "§8、§15、§16", desc: "偽造、變造與票據行為獨立性" },
+          { name: "匯票保證與參加", weight: "9.2%", articles: "§53、§58–64、§77–81", desc: "匯票保證與參加制度" },
+          { name: "票據性質與抗辯", weight: "8.3%", articles: "§5、§13、§14", desc: "票據性質、文義性、善意取得與抗辯切斷" },
+          { name: "時效與利益償還", weight: "5.8%", articles: "§22", desc: "消滅時效與利益償還請求權" },
+          { name: "代理與喪失救濟", weight: "4.2%", articles: "§9、§18、§19", desc: "代理／代表與票據喪失救濟" },
+        ],
+        getQuestions: () => [...(window.Q_PART1 || []), ...(window.Q_PART2 || [])],
+      },
+      company: {
+        id: "company",
+        shortName: "公司法",
+        icon: "公",
+        iconBg: "bg-teal-600",
+        bannerGradient: "from-teal-600 to-emerald-600",
+        pageTitle: "公司法｜股東會與董事會互動刷題系統",
+        headerTitle: "公司法｜股東會與董事會刷題",
+        headerSub: "股東平等原則～董事會決議瑕疵・精選 30 題",
+        bannerSub: "涵蓋股東會召集、提案權、表決權、決議瑕疵，以及董事選任、提名制、董事會會議與瑕疵核心爭點。",
+        topicSectionTitle: "六大考點模組比重與掌握度（股東會＆董事會）",
+        groupSectionTitle: "章節單元專區（股東會篇 ／ 董事會篇）",
+        groupSectionSub: "依照筆記章節分類，可直接針對單一章節逐題刷題或模擬測驗",
+        groupFilterLabel: "章節篩選",
+        groupAllLabel: "全部章節 (30 題)",
+        topicAllLabel: "全部 6 大考點",
+        searchPlaceholder: "🔍 搜尋關鍵字（例如：大同條款、棒球圖、§172-1、委託書、假決議、§206...）",
+        answerSourceLabel: "標準答案與核心法條解析",
+        browseSummaryLabel: "點擊展開答案與法條解析",
+        groups: [
+          { value: "股東會篇", label: "股東會篇", badge: "21 題", quizOptionLabel: "股東會篇 (21 題)", examLabel: "公司法・股東會篇專項測驗（21 題）" },
+          { value: "董事會篇", label: "董事會篇", badge: "9 題", quizOptionLabel: "董事會篇 (9 題)", examLabel: "公司法・董事會篇專項測驗（9 題）" },
+        ],
+        topics: [
+          { name: "股東平等與機關權限", weight: "16.7%", articles: "§157、§184、§193、§202", desc: "股東平等、聽取報告、會計表冊、棒球圖權限劃分、共同決議" },
+          { name: "股東會召集與提案", weight: "20.0%", articles: "§170–173-1、§182-1、§220", desc: "召集權人、大同條款、不得臨時動議、提案權、包裹表決、視訊會議" },
+          { name: "表決權限制與行使", weight: "20.0%", articles: "§177–181、§369-10", desc: "母數與出席數計算、利益迴避、委託書、電子書面競合、分割投票" },
+          { name: "股東會決議與瑕疵", weight: "13.3%", articles: "§174–175、§189–191、民§56", desc: "假決議、不成立、得撤銷與駁回裁量、無效、董事會瑕疵不連動" },
+          { name: "董事選任與提名制", weight: "13.3%", articles: "§192–192-1、§198、§208", desc: "資格、強制累積投票、舉手表決、常務董事、提名制與委任關係" },
+          { name: "董事會會議與瑕疵", weight: "16.7%", articles: "§203–206、§210–210-1、§218-2", desc: "股東名簿、過半召集、代理與書面表決、利益迴避、決議一律無效與治癒" },
+        ],
+        getQuestions: () => [...(window.Q_COMPANY || [])],
+      },
+    };
 
     const LOCAL_STORAGE_KEY = "tw_bar_negotiable_instruments_104_115_v2";
     const LEGACY_STORAGE_KEY = "tw_bar_negotiable_instruments_104_115_v1";
@@ -394,15 +446,24 @@
 
     let localStorageAvailable = testLocalStorage();
     let appState = {
+      activeSubject: "bill",
       userAnswers: {}, wrongIds: [], bookmarks: [], darkMode: null,
       lastView: "dashboard", lastQuizFilter: { year: "ALL", topic: "ALL", status: "ALL", index: 0 }, savedExam: null,
     };
+    let currentSubject = "bill";
     let currentView = "dashboard";
-    let filteredQuizList = [...QUESTIONS_DATA];
+    let filteredQuizList = [];
     let currentQuizIndex = 0;
     let browseAllExpanded = false;
     let isBootstrapping = true;
-    let examState = { active: false, questions: [], answers: {}, timerInterval: null, secondsRemaining: 0, secondsElapsed: 0, isCountdown: true, title: "" };
+    let examState = { active: false, subject: "bill", questions: [], answers: {}, timerInterval: null, secondsRemaining: 0, secondsElapsed: 0, isCountdown: true, title: "" };
+
+    function getSubject() { return SUBJECTS[currentSubject] || SUBJECTS.bill; }
+    function getQuestions() { return getSubject().getQuestions(); }
+    function getAllQuestions() { return [...SUBJECTS.bill.getQuestions(), ...SUBJECTS.company.getQuestions()]; }
+    function getSubjectQuestionIdSet() { return new Set(getQuestions().map((q) => q.id)); }
+    function getSubjectWrongIds() { const s = getSubjectQuestionIdSet(); return appState.wrongIds.filter((id) => s.has(id)); }
+    function getSubjectBookmarks() { const s = getSubjectQuestionIdSet(); return appState.bookmarks.filter((id) => s.has(id)); }
 
     function updateStorageBadge(justSaved = false) {
       const dot = document.getElementById("cloudSyncDot");
@@ -432,6 +493,8 @@
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === "object") {
+          appState.activeSubject = parsed.activeSubject && SUBJECTS[parsed.activeSubject] ? parsed.activeSubject : "bill";
+          currentSubject = appState.activeSubject;
           appState.userAnswers = parsed.userAnswers && typeof parsed.userAnswers === "object" ? parsed.userAnswers : {};
           appState.wrongIds = Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [];
           appState.bookmarks = Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [];
@@ -450,6 +513,7 @@
 
     function saveLocalState(showPulse = false) {
       if (isBootstrapping) return;
+      appState.activeSubject = currentSubject;
       appState.lastView = currentView;
       const yEl = document.getElementById("quizYearFilter");
       const tEl = document.getElementById("quizTopicFilter");
@@ -458,6 +522,7 @@
         appState.lastQuizFilter = { year: yEl.value, topic: tEl.value, status: sEl.value, index: currentQuizIndex };
       }
       appState.savedExam = examState.active ? {
+        subject: examState.subject,
         questionIds: examState.questions.map((q) => q.id), answers: examState.answers,
         secondsRemaining: examState.secondsRemaining, secondsElapsed: examState.secondsElapsed,
         isCountdown: examState.isCountdown, title: examState.title,
@@ -514,7 +579,7 @@
     function downloadBackupFile() {
       const blob = new Blob([JSON.stringify(buildBackupPayload(), null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob); const a = document.createElement("a");
-      a.href = url; a.download = `票據法刷題紀錄_${new Date().toISOString().slice(0, 10)}.json`;
+      a.href = url; a.download = `法科刷題紀錄_${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
       showToast("已下載 JSON 備份檔");
     }
@@ -554,20 +619,101 @@
       reader.readAsText(file); event.target.value = "";
     }
 
+    function applySubjectUI() {
+      const sub = getSubject();
+      document.title = sub.pageTitle;
+      const iconEl = document.getElementById("headerIcon");
+      iconEl.textContent = sub.icon;
+      iconEl.className = `w-9 h-9 rounded-xl ${sub.iconBg} text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0 transition-colors`;
+      document.getElementById("headerTitle").textContent = sub.headerTitle;
+      document.getElementById("headerSub").textContent = sub.headerSub;
+      document.getElementById("bannerSubText").textContent = sub.bannerSub;
+      document.getElementById("heroBanner").className = `bg-gradient-to-r ${sub.bannerGradient} rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4`;
+      document.getElementById("topicSectionTitle").textContent = sub.topicSectionTitle;
+      document.getElementById("groupSectionTitle").textContent = sub.groupSectionTitle;
+      document.getElementById("groupSectionSub").textContent = sub.groupSectionSub;
+      document.getElementById("quizGroupLabel").textContent = sub.groupFilterLabel;
+      document.getElementById("browseSearchInput").placeholder = sub.searchPlaceholder;
+
+      document.querySelectorAll(".subject-btn").forEach((btn) => {
+        const active = btn.dataset.subject === currentSubject;
+        btn.className = active
+          ? "subject-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm transition"
+          : "subject-btn px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition";
+      });
+
+      initDropdowns();
+      initExamSources();
+      updateHeaderBadges();
+    }
+
+    function switchSubject(subjectId) {
+      if (!SUBJECTS[subjectId] || subjectId === currentSubject) return;
+      if (examState.active && examState.subject !== subjectId) {
+        clearInterval(examState.timerInterval);
+        examState.active = false;
+        document.getElementById("examResultBox").classList.add("hidden");
+        document.getElementById("examActiveBox").classList.add("hidden");
+        document.getElementById("examSetupBox").classList.remove("hidden");
+      }
+      currentSubject = subjectId;
+      applySubjectUI();
+      document.getElementById("quizYearFilter").value = "ALL";
+      document.getElementById("quizTopicFilter").value = "ALL";
+      document.getElementById("quizStatusFilter").value = "ALL";
+      document.getElementById("browseSearchInput").value = "";
+      document.getElementById("browseYearSelect").value = "ALL";
+      document.getElementById("browseTopicSelect").value = "ALL";
+      currentQuizIndex = 0;
+      applyQuizFilters(false);
+      if (currentView === "dashboard") renderDashboard();
+      else if (currentView === "quiz") renderCurrentQuizQuestion();
+      else if (currentView === "browse") renderBrowseList();
+      else if (currentView === "exam") resetExamToSetup();
+      saveLocalState(false);
+      showToast(`已切換至【${getSubject().shortName}】題庫`);
+    }
+
     function initDropdowns() {
-      const years = [115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104];
-      const qy = document.getElementById("quizYearFilter"), by = document.getElementById("browseYearSelect");
-      years.forEach((y) => { qy.add(new Option(`${y} 年 (10 題)`, String(y))); by.add(new Option(`${y} 年`, String(y))); });
-      const qt = document.getElementById("quizTopicFilter"), bt = document.getElementById("browseTopicSelect");
-      TOPIC_META.forEach((t) => {
-        const c = QUESTIONS_DATA.filter((q) => q.topic === t.name).length;
-        qt.add(new Option(`${t.name} (${c} 題)`, t.name)); bt.add(new Option(`${t.name} (${c} 題)`, t.name));
+      const sub = getSubject();
+      const qs = getQuestions();
+      const qy = document.getElementById("quizYearFilter");
+      const by = document.getElementById("browseYearSelect");
+      qy.innerHTML = ""; by.innerHTML = "";
+      qy.add(new Option(sub.groupAllLabel, "ALL"));
+      by.add(new Option(sub.groupAllLabel, "ALL"));
+      sub.groups.forEach((g) => {
+        qy.add(new Option(g.quizOptionLabel, g.value));
+        by.add(new Option(g.label, g.value));
+      });
+
+      const qt = document.getElementById("quizTopicFilter");
+      const bt = document.getElementById("browseTopicSelect");
+      qt.innerHTML = ""; bt.innerHTML = "";
+      qt.add(new Option(sub.topicAllLabel, "ALL"));
+      bt.add(new Option(sub.topicAllLabel, "ALL"));
+      sub.topics.forEach((t) => {
+        const c = qs.filter((q) => q.topic === t.name).length;
+        qt.add(new Option(`${t.name} (${c} 題)`, t.name));
+        bt.add(new Option(`${t.name} (${c} 題)`, t.name));
       });
     }
 
+    function initExamSources() {
+      const sub = getSubject();
+      const qs = getQuestions();
+      const sel = document.getElementById("examSourceSelect");
+      sel.innerHTML = "";
+      sel.add(new Option(`隨機抽 10 題（${sub.shortName}標準配速）`, "RANDOM_10"));
+      if (qs.length >= 20) sel.add(new Option(`隨機抽 20 題（${sub.shortName}加量特訓）`, "RANDOM_20"));
+      if (sub.id === "company") sel.add(new Option(`全範圍總測驗（共 ${qs.length} 題）`, "ALL_SUBJECT"));
+      sel.add(new Option("本科錯題本全部重測", "WRONG_ALL"));
+      sub.groups.forEach((g) => { sel.add(new Option(g.examLabel, g.value)); });
+    }
+
     function updateHeaderBadges() {
-      document.getElementById("navWrongCount").textContent = appState.wrongIds.length;
-      document.getElementById("navBookmarkCount").textContent = appState.bookmarks.length;
+      document.getElementById("navWrongCount").textContent = getSubjectWrongIds().length;
+      document.getElementById("navBookmarkCount").textContent = getSubjectBookmarks().length;
     }
 
     function switchView(viewName) {
@@ -588,25 +734,24 @@
     }
 
     function renderDashboard() {
-      const total = QUESTIONS_DATA.length || 120;
-      document.getElementById("statTotalText").textContent = `/ ${QUESTIONS_DATA.length} 題`;
-      const answeredIds = Object.keys(appState.userAnswers);
-      const answeredCount = answeredIds.length;
-      let correctCount = 0;
-      answeredIds.forEach((id) => {
-        const q = QUESTIONS_DATA.find((item) => item.id === id);
-        if (q && appState.userAnswers[id] === q.answer) correctCount++;
-      });
+      const sub = getSubject();
+      const qsAll = getQuestions();
+      const total = qsAll.length || 1;
+      document.getElementById("statTotalText").textContent = `/ ${qsAll.length} 題`;
+
+      const answeredQs = qsAll.filter((q) => appState.userAnswers[q.id]);
+      const answeredCount = answeredQs.length;
+      const correctCount = answeredQs.filter((q) => appState.userAnswers[q.id] === q.answer).length;
 
       document.getElementById("statAnswered").textContent = answeredCount;
       document.getElementById("statProgressBar").style.width = `${Math.round((answeredCount / total) * 100)}%`;
       document.getElementById("statAccuracy").textContent = answeredCount > 0 ? `${((correctCount / answeredCount) * 100).toFixed(1)}%` : "--%";
       document.getElementById("statAccuracySub").textContent = answeredCount > 0 ? `答對 ${correctCount} 題 ／ 累計 ${answeredCount} 題` : "尚未開始作答";
-      document.getElementById("statWrong").textContent = appState.wrongIds.length;
-      document.getElementById("statBookmarks").textContent = appState.bookmarks.length;
+      document.getElementById("statWrong").textContent = getSubjectWrongIds().length;
+      document.getElementById("statBookmarks").textContent = getSubjectBookmarks().length;
 
-      document.getElementById("topicStatsGrid").innerHTML = TOPIC_META.map((t) => {
-        const qs = QUESTIONS_DATA.filter((q) => q.topic === t.name);
+      document.getElementById("topicStatsGrid").innerHTML = sub.topics.map((t) => {
+        const qs = qsAll.filter((q) => q.topic === t.name);
         const qTotal = qs.length || 1;
         const qDone = qs.filter((q) => appState.userAnswers[q.id]).length;
         const qRight = qs.filter((q) => appState.userAnswers[q.id] === q.answer).length;
@@ -633,23 +778,26 @@
           </div>`;
       }).join("");
 
-      const years = [115, 114, 113, 112, 111, 110, 109, 108, 107, 106, 105, 104];
-      document.getElementById("yearCardsGrid").innerHTML = years.map((y) => {
-        const qs = QUESTIONS_DATA.filter((q) => q.year === y);
+      const gridCols = sub.groups.length <= 2 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4";
+      const gridEl = document.getElementById("yearCardsGrid");
+      gridEl.className = `grid ${gridCols} gap-3`;
+      gridEl.innerHTML = sub.groups.map((g) => {
+        const qs = qsAll.filter((q) => String(q.year) === g.value);
         const done = qs.filter((q) => appState.userAnswers[q.id]).length;
         const right = qs.filter((q) => appState.userAnswers[q.id] === q.answer).length;
+        const scoreText = done > 0 ? (qs.length === 10 ? `(${right * 10}分)` : `(答對率 ${Math.round((right / done) * 100)}%)`) : "";
         return `
           <div class="rounded-xl p-3.5 border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between">
-                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${y} 年</span>
-                ${y === 115 ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">最新</span>' : ''}
+                <span class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${g.label}</span>
+                ${g.badge ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">${g.badge}</span>` : ""}
               </div>
-              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">已完成 ${done}/${qs.length} 題 ${done > 0 ? `(${right * 10}分)` : ""}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">已完成 ${done}/${qs.length} 題 ${scoreText}</div>
             </div>
             <div class="flex gap-1.5">
-              <button onclick="startYearQuiz(${y})" class="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">逐題刷</button>
-              <button onclick="startYearMock(${y})" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">模擬考</button>
+              <button onclick="startYearQuiz('${g.value}')" class="flex-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">逐題刷</button>
+              <button onclick="startYearMock('${g.value}')" class="flex-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">模擬考</button>
             </div>
           </div>`;
       }).join("");
@@ -667,18 +815,18 @@
       document.getElementById("quizStatusFilter").value = "ALL";
       applyQuizFilters(); switchView("quiz");
     }
-    function startYearQuiz(year) {
-      document.getElementById("quizYearFilter").value = String(year);
+    function startYearQuiz(groupVal) {
+      document.getElementById("quizYearFilter").value = String(groupVal);
       document.getElementById("quizTopicFilter").value = "ALL";
       document.getElementById("quizStatusFilter").value = "ALL";
       applyQuizFilters(); switchView("quiz");
     }
     function openWrongBank() {
-      if (appState.wrongIds.length === 0) return showToast("目前錯題本沒有題目，太棒了！");
+      if (getSubjectWrongIds().length === 0) return showToast(`目前【${getSubject().shortName}】錯題本沒有題目，太棒了！`);
       startQuickQuiz("WRONG");
     }
     function openBookmarks() {
-      if (appState.bookmarks.length === 0) return showToast("目前尚未收藏任何題目");
+      if (getSubjectBookmarks().length === 0) return showToast(`目前【${getSubject().shortName}】尚未收藏任何題目`);
       startQuickQuiz("BOOKMARKED");
     }
 
@@ -686,7 +834,7 @@
       const y = document.getElementById("quizYearFilter").value;
       const t = document.getElementById("quizTopicFilter").value;
       const s = document.getElementById("quizStatusFilter").value;
-      filteredQuizList = QUESTIONS_DATA.filter((q) => {
+      filteredQuizList = getQuestions().filter((q) => {
         if (y !== "ALL" && String(q.year) !== y) return false;
         if (t !== "ALL" && q.topic !== t) return false;
         const pick = appState.userAnswers[q.id];
@@ -751,7 +899,7 @@
               <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${userPick === q.answer ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300' : 'bg-rose-100 text-rose-800 dark:bg-rose-900/70 dark:text-rose-300'}">
                 ${userPick === q.answer ? '答對了！' : `答錯了（正確答案：${q.answer}）`}
               </span>
-              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">考選部標準答案與核心法條</span>
+              <span class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">${getSubject().answerSourceLabel}</span>
             </div>
             <div class="flex items-center gap-2">
               ${isInWrong ? `<button onclick="removeFromWrong('${q.id}')" class="text-xs font-semibold text-rose-600 hover:underline">移出錯題本</button>` : ""}
@@ -781,7 +929,7 @@
     }
 
     function selectQuizOption(qId, optionKey) {
-      const q = QUESTIONS_DATA.find((item) => item.id === qId);
+      const q = getQuestions().find((item) => item.id === qId);
       if (!q || appState.userAnswers[qId]) return;
       appState.userAnswers[qId] = optionKey;
       if (optionKey !== q.answer && !appState.wrongIds.includes(qId)) appState.wrongIds.push(qId);
@@ -821,29 +969,36 @@
       document.getElementById("examTimerSelect").value = "900";
       switchView("exam"); beginMockExam();
     }
-    function startYearMock(year) {
-      document.getElementById("examSourceSelect").value = String(year);
+    function startYearMock(groupVal) {
+      document.getElementById("examSourceSelect").value = String(groupVal);
       document.getElementById("examTimerSelect").value = "900";
       switchView("exam"); beginMockExam();
     }
     function beginMockExam() {
+      const sub = getSubject();
+      const qsAll = getQuestions();
       const src = document.getElementById("examSourceSelect").value;
       const sec = parseInt(document.getElementById("examTimerSelect").value, 10);
       let pool = [], title = "";
       if (src === "RANDOM_10" || src === "RANDOM_20") {
-        const n = src === "RANDOM_20" ? 20 : 10;
-        pool = [...QUESTIONS_DATA].sort(() => Math.random() - 0.5).slice(0, n);
-        title = `綜合歷屆隨機 ${n} 題模考`;
+        const n = Math.min(src === "RANDOM_20" ? 20 : 10, qsAll.length);
+        pool = [...qsAll].sort(() => Math.random() - 0.5).slice(0, n);
+        title = `${sub.shortName}隨機 ${n} 題模考`;
+      } else if (src === "ALL_SUBJECT") {
+        pool = [...qsAll];
+        title = `${sub.shortName}全範圍總測驗（共 ${pool.length} 題）`;
       } else if (src === "WRONG_ALL") {
-        if (appState.wrongIds.length === 0) return showToast("目前錯題本沒有題目可測驗！");
-        pool = QUESTIONS_DATA.filter((q) => appState.wrongIds.includes(q.id));
-        title = `錯題本專項重測（共 ${pool.length} 題）`;
+        const subWrongs = getSubjectWrongIds();
+        if (subWrongs.length === 0) return showToast(`目前【${sub.shortName}】錯題本沒有題目可測驗！`);
+        pool = qsAll.filter((q) => subWrongs.includes(q.id));
+        title = `${sub.shortName}錯題本重測（共 ${pool.length} 題）`;
       } else {
-        pool = QUESTIONS_DATA.filter((q) => String(q.year) === src);
-        title = `${src} 年司法官／律師第一試（第 26–35 題）`;
+        pool = qsAll.filter((q) => String(q.year) === src);
+        const gObj = sub.groups.find((g) => g.value === src);
+        title = gObj ? gObj.examLabel : `${sub.shortName}專項測驗`;
       }
       clearInterval(examState.timerInterval);
-      examState = { active: true, questions: pool, answers: {}, timerInterval: null, secondsRemaining: sec, secondsElapsed: 0, isCountdown: sec > 0, title };
+      examState = { active: true, subject: currentSubject, questions: pool, answers: {}, timerInterval: null, secondsRemaining: sec, secondsElapsed: 0, isCountdown: sec > 0, title };
       document.getElementById("examSetupBox").classList.add("hidden");
       document.getElementById("examResultBox").classList.add("hidden");
       document.getElementById("examActiveBox").classList.remove("hidden");
@@ -908,10 +1063,11 @@
       renderBrowseList();
     }
     function renderBrowseList() {
+      const sub = getSubject();
       const kw = document.getElementById("browseSearchInput").value.trim().toLowerCase();
       const y = document.getElementById("browseYearSelect").value;
       const t = document.getElementById("browseTopicSelect").value;
-      const list = QUESTIONS_DATA.filter((q) => {
+      const list = getQuestions().filter((q) => {
         if (y !== "ALL" && String(q.year) !== y) return false;
         if (t !== "ALL" && q.topic !== t) return false;
         if (kw && !`${q.id} ${q.topic} ${q.question} ${q.options.A} ${q.options.B} ${q.options.C} ${q.options.D} ${q.explanation}`.toLowerCase().includes(kw)) return false;
@@ -922,19 +1078,27 @@
       if (list.length === 0) { c.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-10 text-center border border-slate-200 dark:border-slate-800 text-sm text-slate-500">找不到符合條件的試題。</div>`; return; }
       c.innerHTML = list.map((q) => {
         const bm = appState.bookmarks.includes(q.id);
-        return `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm"><div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">${q.id}</span><span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">${q.topic}</span></div><button onclick="toggleBookmark('${q.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${bm ? "bg-amber-50 border-amber-300 text-amber-700" : "border-slate-200 dark:border-slate-700 text-slate-500"}">${bm ? "★ 已收藏" : "☆ 收藏"}</button></div><p class="text-sm sm:text-base font-medium leading-relaxed mb-3">${q.question}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-3"><div>(A) ${q.options.A}</div><div>(B) ${q.options.B}</div><div>(C) ${q.options.C}</div><div>(D) ${q.options.D}</div></div><details ${browseAllExpanded ? "open" : ""}><summary class="cursor-pointer text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline select-none">點擊展開官方答案與法條解析</summary><div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 text-xs sm:text-sm"><span class="font-bold text-emerald-600 dark:text-emerald-400">答案：(${q.answer})</span> ｜ ${q.explanation}</div></details></div>`;
+        return `<div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm"><div class="flex flex-wrap items-center justify-between gap-2 mb-2.5"><div class="flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">${q.id}</span><span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium">${q.topic}</span></div><button onclick="toggleBookmark('${q.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${bm ? "bg-amber-50 border-amber-300 text-amber-700" : "border-slate-200 dark:border-slate-700 text-slate-500"}">${bm ? "★ 已收藏" : "☆ 收藏"}</button></div><p class="text-sm sm:text-base font-medium leading-relaxed mb-3">${q.question}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 mb-3"><div>(A) ${q.options.A}</div><div>(B) ${q.options.B}</div><div>(C) ${q.options.C}</div><div>(D) ${q.options.D}</div></div><details ${browseAllExpanded ? "open" : ""}><summary class="cursor-pointer text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline select-none">${sub.browseSummaryLabel}</summary><div class="mt-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 text-xs sm:text-sm"><span class="font-bold text-emerald-600 dark:text-emerald-400">答案：(${q.answer})</span> ｜ ${q.explanation}</div></details></div>`;
       }).join("");
     }
 
-    function openResetModal() { const m = document.getElementById("resetModal"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function openResetModal() {
+      const name = getSubject().shortName;
+      document.getElementById("resetModalTitle").textContent = `確定要重置【${name}】的刷題紀錄嗎？`;
+      document.getElementById("resetModalDesc").textContent = `此操作僅會清除【${name}】的作答紀錄、錯題本、收藏夾與未完成模考，不會影響其他科目，且無法復原。`;
+      const m = document.getElementById("resetModal"); m.classList.remove("hidden"); m.classList.add("flex");
+    }
     function closeResetModal() { const m = document.getElementById("resetModal"); m.classList.add("hidden"); m.classList.remove("flex"); }
     function confirmResetProgress() {
+      const idSet = getSubjectQuestionIdSet();
       clearInterval(examState.timerInterval); examState.active = false;
-      appState.userAnswers = {}; appState.wrongIds = []; appState.bookmarks = []; appState.savedExam = null;
+      Object.keys(appState.userAnswers).forEach((id) => { if (idSet.has(id)) delete appState.userAnswers[id]; });
+      appState.wrongIds = appState.wrongIds.filter((id) => !idSet.has(id));
+      appState.bookmarks = appState.bookmarks.filter((id) => !idSet.has(id));
+      if (appState.savedExam && appState.savedExam.subject === currentSubject) appState.savedExam = null;
       appState.lastQuizFilter = { year: "ALL", topic: "ALL", status: "ALL", index: 0 };
-      if (localStorageAvailable) { try { window.localStorage.removeItem(LEGACY_STORAGE_KEY); } catch (e) {} }
       resetExamToSetup(); saveState(); closeResetModal(); switchView("dashboard");
-      showToast("已清除所有作答與收藏紀錄");
+      showToast(`已清除【${getSubject().shortName}】所有作答與收藏紀錄`);
     }
 
     document.addEventListener("keydown", (e) => {
@@ -951,19 +1115,24 @@
     window.addEventListener("beforeunload", () => saveLocalState(false));
 
     window.addEventListener("DOMContentLoaded", () => {
-      loadLocalState(); applyTheme(); initDropdowns(); updateHeaderBadges(); updateStorageBadge(false);
+      loadLocalState(); applyTheme(); applySubjectUI(); updateStorageBadge(false);
       if (appState.lastQuizFilter) {
-        document.getElementById("quizYearFilter").value = appState.lastQuizFilter.year || "ALL";
-        document.getElementById("quizTopicFilter").value = appState.lastQuizFilter.topic || "ALL";
-        document.getElementById("quizStatusFilter").value = appState.lastQuizFilter.status || "ALL";
+        const yEl = document.getElementById("quizYearFilter");
+        const tEl = document.getElementById("quizTopicFilter");
+        const sEl = document.getElementById("quizStatusFilter");
+        if ([...yEl.options].some((o) => o.value === appState.lastQuizFilter.year)) yEl.value = appState.lastQuizFilter.year;
+        if ([...tEl.options].some((o) => o.value === appState.lastQuizFilter.topic)) tEl.value = appState.lastQuizFilter.topic;
+        sEl.value = appState.lastQuizFilter.status || "ALL";
         currentQuizIndex = Number(appState.lastQuizFilter.index || 0);
         applyQuizFilters(true);
       }
       if (appState.savedExam && Array.isArray(appState.savedExam.questionIds)) {
-        const restoredQs = appState.savedExam.questionIds.map((id) => QUESTIONS_DATA.find((q) => q.id === id)).filter(Boolean);
-        if (restoredQs.length > 0) {
+        const allQs = getAllQuestions();
+        const restoredQs = appState.savedExam.questionIds.map((id) => allQs.find((q) => q.id === id)).filter(Boolean);
+        if (restoredQs.length > 0 && (!appState.savedExam.subject || appState.savedExam.subject === currentSubject)) {
           examState = {
-            active: true, questions: restoredQs, answers: appState.savedExam.answers || {}, timerInterval: null,
+            active: true, subject: appState.savedExam.subject || currentSubject, questions: restoredQs,
+            answers: appState.savedExam.answers || {}, timerInterval: null,
             secondsRemaining: appState.savedExam.secondsRemaining || 0, secondsElapsed: appState.savedExam.secondsElapsed || 0,
             isCountdown: Boolean(appState.savedExam.isCountdown), title: appState.savedExam.title || "模擬測驗",
           };
